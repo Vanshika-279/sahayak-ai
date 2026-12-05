@@ -1,0 +1,59 @@
+
+@import "tailwindcss";
+
+/* Global theme */
+:root {
+  font-family: system-ui, "Noto Sans Telugu", "Nirmala UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  min-width: 320px;
+  background: #EAF2E3;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #EAF2E3;
+  color: #343A32;
+  font-size: 16px;
+  line-height: 1.6;
+  font-family: system-ui, "Noto Sans Telugu", "Nirmala UI", sans-serif;
+}
+
+/* Consistent focus accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #D36135;
+  outline-offset: 3px;
+}
+
+/* Comfortable text selection */
+::selection {
+  background: #DDEBD4;
+  color: #343A32;
+}
+
+/* Keep form controls consistent */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Prevent media from overflowing */
+img,
+svg,
+video {
+  max-width: 100%;
+}

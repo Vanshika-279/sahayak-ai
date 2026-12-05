@@ -1,0 +1,7 @@
+[
+ {"reference":"DEMO-001","name":"Sample Person A","name_te":"నమూనా వ్యక్తి A","stage":"submitted","status":"Application submitted","status_te":"దరఖాస్తు సమర్పించబడింది","payment":"Not started","payment_te":"ఇంకా ప్రారంభం కాలేదు","missing":[],"missing_te":[]},
+ {"reference":"DEMO-002","name":"Sample Person B","name_te":"నమూనా వ్యక్తి B","stage":"review","status":"Application under review","status_te":"దరఖాస్తు పరిశీలనలో ఉంది","payment":"Not started","payment_te":"ఇంకా ప్రారంభం కాలేదు","missing":[],"missing_te":[]},
+ {"reference":"DEMO-003","name":"Sample Person C","name_te":"నమూనా వ్యక్తి C","stage":"approved","status":"Application approved","status_te":"దరఖాస్తు ఆమోదించబడింది","payment":"First payment scheduled (sample)","payment_te":"మొదటి చెల్లింపు షెడ్యూల్ అయింది (నమూనా)","missing":[],"missing_te":[]},
+ {"reference":"DEMO-004","name":"Sample Person D","name_te":"నమూనా వ్యక్తి D","stage":"paid","status":"Application approved","status_te":"దరఖాస్తు ఆమోదించబడింది","payment":"Last month's payment credited (sample)","payment_te":"గత నెల చెల్లింపు జమ అయింది (నమూనా)","missing":[],"missing_te":[]},
+ {"reference":"DEMO-005","name":"Sample Person E","name_te":"నమూనా వ్యక్తి E","stage":"missing","status":"Missing documentation","status_te":"పత్రాలు తక్కువగా ఉన్నాయి","payment":"On hold","payment_te":"నిలిపివేయబడింది","missing":["Rice card or income certificate"],"missing_te":["బియ్యం కార్డు లేదా ఆదాయ ధృవీకరణ పత్రం"]}
+]

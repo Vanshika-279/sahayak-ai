@@ -1,0 +1,28 @@
+scheme_id: annapurna
+scheme_name: Annapurna Scheme (free food grain for senior citizens)
+department: Ministry of Rural Development, Government of India
+source_url: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025117686801.pdf
+last_updated: 2026-12-03
+kind: summary written from official pages (not a verbatim copy)
+---
+Annapurna Scheme (free food grain for senior citizens) / అన్నపూర్ణ పథకం (వృద్ధులకు ఉచిత ఆహార ధాన్యాలు)
+
+Department: Ministry of Rural Development, Government of India
+
+Beneficiaries: Senior citizens eligible for the old age pension but not getting it
+వృద్ధాప్య పెన్షన్‌కు అర్హులై, పొందని వృద్ధులు
+
+Eligibility: Eligible under IGNOAPS but not receiving that pension.
+IGNOAPS కింద అర్హత ఉండి ఆ పెన్షన్ పొందనివారు.
+
+Benefits: 10 kg food grain per month, free.
+నెలకు 10 కిలోల ఆహార ధాన్యాలు ఉచితం.
+
+Documents: The required documents could not be verified from our sources. Please ask at the office.
+అవసరమైన పత్రాలను మా మూలాల నుండి ధృవీకరించలేకపోయాం. దయచేసి కార్యాలయంలో అడగండి.
+
+Where: Your Gram Panchayat or Municipality office.
+మీ గ్రామ పంచాయతీ లేదా మునిసిపాలిటీ కార్యాలయం.
+
+Process: The official summary says Gram Panchayats and Municipalities identify eligible people. A detailed step-by-step process could not be verified. Ask at that office.
+అర్హులను గ్రామ పంచాయతీలు, మునిసిపాలిటీలు గుర్తిస్తాయని అధికారిక సమాచారం చెబుతోంది. పూర్తి దరఖాస్తు విధానం ధృవీకరించలేకపోయాం. ఆ కార్యాలయంలో అడగండి.

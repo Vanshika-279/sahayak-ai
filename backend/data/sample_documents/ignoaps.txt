@@ -1,0 +1,28 @@
+scheme_id: ignoaps
+scheme_name: Indira Gandhi National Old Age Pension (IGNOAPS)
+department: Ministry of Rural Development, Government of India
+source_url: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025117686801.pdf
+last_updated: 2026-12-03
+kind: summary written from official pages (not a verbatim copy)
+---
+Indira Gandhi National Old Age Pension (IGNOAPS) / ఇందిరాగాంధీ జాతీయ వృద్ధాప్య పెన్షన్ (IGNOAPS)
+
+Department: Ministry of Rural Development, Government of India
+
+Beneficiaries: Elderly people from below-poverty-line families
+దారిద్ర్యరేఖకు దిగువన ఉన్న కుటుంబాల వృద్ధులు
+
+Eligibility: Age 60 or more and family below the poverty line (BPL).
+వయస్సు 60 లేదా ఎక్కువ, కుటుంబం దారిద్ర్యరేఖకు దిగువన (BPL) ఉండాలి.
+
+Benefits: Central share: Rs 200 per month (age 60-79), Rs 500 per month (80+). States may add more.
+కేంద్ర వాటా: నెలకు రూ. 200 (60-79 ఏళ్లు), రూ. 500 (80+). రాష్ట్రాలు అదనంగా ఇవ్వవచ్చు.
+
+Documents: The required documents could not be verified from our sources. Please ask at the office.
+అవసరమైన పత్రాలను మా మూలాల నుండి ధృవీకరించలేకపోయాం. దయచేసి కార్యాలయంలో అడగండి.
+
+Where: Your Gram Panchayat or Municipality office.
+మీ గ్రామ పంచాయతీ లేదా మునిసిపాలిటీ కార్యాలయం.
+
+Process: The official summary says Gram Panchayats and Municipalities identify eligible people. A detailed step-by-step process could not be verified. Ask at that office.
+అర్హులను గ్రామ పంచాయతీలు, మునిసిపాలిటీలు గుర్తిస్తాయని అధికారిక సమాచారం చెబుతోంది. పూర్తి దరఖాస్తు విధానం ధృవీకరించలేకపోయాం. ఆ కార్యాలయంలో అడగండి.

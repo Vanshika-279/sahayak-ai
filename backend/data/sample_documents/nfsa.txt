@@ -1,0 +1,28 @@
+scheme_id: nfsa
+scheme_name: National Food Security Act ration
+department: Department of Food and Public Distribution, Government of India
+source_url: https://www.nfsa.gov.in/portal/Coverage_Entitlements_NFSA_AA
+last_updated: 2026-12-03
+kind: summary written from official pages (not a verbatim copy)
+---
+National Food Security Act ration / జాతీయ ఆహార భద్రతా చట్టం రేషన్
+
+Department: Department of Food and Public Distribution, Government of India
+
+Beneficiaries: Antyodaya and priority households
+అంత్యోదయ మరియు ప్రాధాన్య కుటుంబాలు
+
+Eligibility: Your family must be identified as an Antyodaya (AAY) or priority household. Exact selection rules could not be verified.
+మీ కుటుంబం అంత్యోదయ (AAY) లేదా ప్రాధాన్య కుటుంబంగా గుర్తించబడాలి. ఖచ్చితమైన ఎంపిక నియమాలు ధృవీకరించలేకపోయాం.
+
+Benefits: Antyodaya families: 35 kg grain per month. Priority households: 5 kg per person per month.
+అంత్యోదయ కుటుంబాలకు నెలకు 35 కిలోలు. ప్రాధాన్య కుటుంబాలకు ఒక్కొక్కరికి 5 కిలోలు.
+
+Documents: The required documents could not be verified from our sources. Please ask at the office.
+అవసరమైన పత్రాలను మా మూలాల నుండి ధృవీకరించలేకపోయాం. దయచేసి కార్యాలయంలో అడగండి.
+
+Where: Your village/ward secretariat or civil supplies office.
+మీ గ్రామ/వార్డు సచివాలయం లేదా పౌర సరఫరాల కార్యాలయం.
+
+Process: The application process could not be verified from our sources.
+దరఖాస్తు విధానం మా మూలాల నుండి ధృవీకరించలేకపోయాం.

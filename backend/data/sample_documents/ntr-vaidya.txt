@@ -1,0 +1,28 @@
+scheme_id: ntr-vaidya
+scheme_name: Dr. NTR Vaidya Seva (health cover)
+department: Dr. NTR Vaidya Seva Trust, Government of Andhra Pradesh
+source_url: https://spsnellore.ap.gov.in/dr-nandamuri-taraka-rama-rao-vaidyaseva-trust/
+last_updated: 2026-12-03
+kind: summary written from official pages (not a verbatim copy)
+---
+Dr. NTR Vaidya Seva (health cover) / డాక్టర్ ఎన్టీఆర్ వైద్య సేవ
+
+Department: Dr. NTR Vaidya Seva Trust, Government of Andhra Pradesh
+
+Beneficiaries: Poor families in Andhra Pradesh
+ఆంధ్రప్రదేశ్ పేద కుటుంబాలు
+
+Eligibility: Below-poverty-line family with a white ration card linked to Aadhaar.
+ఆధార్‌తో అనుసంధానమైన తెల్ల రేషన్ కార్డు గల BPL కుటుంబం.
+
+Benefits: Cashless treatment at network hospitals. The official page shows conflicting yearly limits (Rs 5 lakh and Rs 25 lakh), so please confirm the current limit.
+నెట్‌వర్క్ ఆసుపత్రుల్లో నగదు రహిత చికిత్స. అధికారిక పేజీలో వార్షిక పరిమితి రెండు రకాలుగా (రూ. 5 లక్షలు, రూ. 25 లక్షలు) ఉంది, నిర్ధారించుకోండి.
+
+Documents: White ration card and Aadhaar card.
+తెల్ల రేషన్ కార్డు, ఆధార్ కార్డు.
+
+Where: Vaidya Mithra help desk at a network hospital, primary health centre or government hospital.
+నెట్‌వర్క్ ఆసుపత్రి, ప్రాథమిక ఆరోగ్య కేంద్రం లేదా ప్రభుత్వ ఆసుపత్రిలోని వైద్య మిత్ర సహాయ కేంద్రం.
+
+Process: 1. Visit the help desk with your cards. 2. The Vaidya Mithra guides your registration and treatment.
+1. కార్డులతో సహాయ కేంద్రానికి వెళ్లండి. 2. వైద్య మిత్ర నమోదు, చికిత్సలో సహాయం చేస్తారు.

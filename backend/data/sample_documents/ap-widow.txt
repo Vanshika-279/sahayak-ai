@@ -1,0 +1,28 @@
+scheme_id: ap-widow
+scheme_name: NTR Bharosa Widow Pension
+department: Panchayat Raj & Rural Development Department, Government of Andhra Pradesh (SERP)
+source_url: https://sspensions.ap.gov.in/SSP/Documents/GO%20MS%2043%2013.06.2024.pdf
+last_updated: 2026-12-03
+kind: summary written from official pages (not a verbatim copy)
+---
+NTR Bharosa Widow Pension / ఎన్టీఆర్ భరోసా వితంతు పెన్షన్
+
+Department: Panchayat Raj & Rural Development Department, Government of Andhra Pradesh (SERP)
+
+Beneficiaries: Poor widows in Andhra Pradesh
+ఆంధ్రప్రదేశ్‌లోని పేద వితంతువులు
+
+Eligibility: Widow aged 18 years or more. Household needs a rice card (white ration card) or income certificate. Income tax payers, government employees or pensioners, car owners and larger landowners are excluded. You must not get another pension.
+18 సంవత్సరాలు లేదా ఎక్కువ వయస్సు గల వితంతువు. కుటుంబానికి బియ్యం కార్డు (తెల్ల రేషన్ కార్డు) లేదా ఆదాయ ధృవీకరణ పత్రం ఉండాలి. ఆదాయపు పన్ను కట్టేవారు, ప్రభుత్వ ఉద్యోగులు/పెన్షనర్లు, కారు ఉన్నవారు, ఎక్కువ భూమి ఉన్నవారు అర్హులు కారు. వేరే పెన్షన్ పొందకూడదు.
+
+Benefits: Rs 4,000 per month.
+నెలకు రూ. 4,000.
+
+Documents: Aadhaar card, husband's death certificate, husband's Aadhaar details (show them only at the office), and rice card or income certificate.
+ఆధార్ కార్డు, భర్త మరణ ధృవీకరణ పత్రం, భర్త ఆధార్ వివరాలు (కార్యాలయంలో మాత్రమే చూపండి), బియ్యం కార్డు లేదా ఆదాయ ధృవీకరణ పత్రం.
+
+Where: Your village or ward secretariat office (Swarna Grama / Swarna Ward office).
+మీ గ్రామ లేదా వార్డు సచివాలయం (స్వర్ణ గ్రామ / స్వర్ణ వార్డు కార్యాలయం).
+
+Process: 1. Get the new pension form at the village/ward secretariat. 2. Submit it with documents and keep the acknowledgement. 3. Your details are checked by eKYC and staff visit your home. 4. Officers review it and the government approves. 5. You get a sanction order. Applications are taken only in announced periods: the last one found was 7 to 16 September 2026, which is over. Ask the secretariat for the next date.
+1. గ్రామ/వార్డు సచివాలయంలో కొత్త పెన్షన్ దరఖాస్తు ఫారం తీసుకోండి. 2. పత్రాలతో సమర్పించి రసీదు తీసుకోండి. 3. eKYC ద్వారా వివరాలు సరిచూస్తారు, సిబ్బంది మీ ఇంటికి వస్తారు. 4. అధికారులు పరిశీలించాక ప్రభుత్వం ఆమోదిస్తుంది. 5. మీకు మంజూరు ఉత్తర్వు ఇస్తారు. ప్రకటించిన సమయంలోనే దరఖాస్తులు తీసుకుంటారు: మాకు దొరికిన చివరి గడువు 2026 సెప్టెంబర్ 7 నుండి 16 వరకు, అది ముగిసింది. తదుపరి తేదీని సచివాలయంలో అడగండి.

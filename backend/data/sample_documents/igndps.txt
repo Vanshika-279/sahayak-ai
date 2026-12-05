@@ -1,0 +1,28 @@
+scheme_id: igndps
+scheme_name: Indira Gandhi National Disability Pension (IGNDPS)
+department: Ministry of Rural Development, Government of India
+source_url: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025117686801.pdf
+last_updated: 2026-12-03
+kind: summary written from official pages (not a verbatim copy)
+---
+Indira Gandhi National Disability Pension (IGNDPS) / ఇందిరాగాంధీ జాతీయ దివ్యాంగుల పెన్షన్ (IGNDPS)
+
+Department: Ministry of Rural Development, Government of India
+
+Beneficiaries: People with severe or multiple disabilities from BPL families
+తీవ్ర లేదా బహుళ వైకల్యం ఉన్న BPL కుటుంబాల వారు
+
+Eligibility: Age 18 or more, severe or multiple disability, BPL family.
+వయస్సు 18 లేదా ఎక్కువ, తీవ్ర లేదా బహుళ వైకల్యం, BPL కుటుంబం.
+
+Benefits: Central share: Rs 300 per month (18-79), Rs 500 per month (80+).
+కేంద్ర వాటా: నెలకు రూ. 300 (18-79), రూ. 500 (80+).
+
+Documents: The required documents could not be verified from our sources. Please ask at the office.
+అవసరమైన పత్రాలను మా మూలాల నుండి ధృవీకరించలేకపోయాం. దయచేసి కార్యాలయంలో అడగండి.
+
+Where: Your Gram Panchayat or Municipality office.
+మీ గ్రామ పంచాయతీ లేదా మునిసిపాలిటీ కార్యాలయం.
+
+Process: The official summary says Gram Panchayats and Municipalities identify eligible people. A detailed step-by-step process could not be verified. Ask at that office.
+అర్హులను గ్రామ పంచాయతీలు, మునిసిపాలిటీలు గుర్తిస్తాయని అధికారిక సమాచారం చెబుతోంది. పూర్తి దరఖాస్తు విధానం ధృవీకరించలేకపోయాం. ఆ కార్యాలయంలో అడగండి.

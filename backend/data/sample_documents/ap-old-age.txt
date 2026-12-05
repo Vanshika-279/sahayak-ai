@@ -1,0 +1,28 @@
+scheme_id: ap-old-age
+scheme_name: NTR Bharosa Old Age Pension
+department: Panchayat Raj & Rural Development Department, Government of Andhra Pradesh (SERP)
+source_url: https://sspensions.ap.gov.in/SSP/Documents/GO%20MS%2043%2013.06.2024.pdf
+last_updated: 2026-12-03
+kind: summary written from official pages (not a verbatim copy)
+---
+NTR Bharosa Old Age Pension / ఎన్టీఆర్ భరోసా వృద్ధాప్య పెన్షన్
+
+Department: Panchayat Raj & Rural Development Department, Government of Andhra Pradesh (SERP)
+
+Beneficiaries: Poor elderly people in Andhra Pradesh
+ఆంధ్రప్రదేశ్‌లోని పేద వృద్ధులు
+
+Eligibility: The applicant must be 60 years of age or above and destitute (having little or no means of subsistence and no family or relative to depend upon). The applicant must belong to a BPL family holding a white ration card, be a local resident of the district, and not receive another pension. Exclusion criteria include income-tax payers, government employees and pensioners, car owners, and landowners exceeding the prescribed land limits.
+అర్హతలు: దరఖాస్తుదారుడి వయస్సు 60 సంవత్సరాలు లేదా అంతకంటే ఎక్కువ ఉండాలి. జీవనోపాధికి తగిన ఆదాయం లేదా ఆధారం లేకుండా, ఆధారపడటానికి కుటుంబ సభ్యులు లేదా బంధువులు లేని నిరుపేద వ్యక్తి అయి ఉండాలి. బీపీఎల్ కుటుంబానికి చెందిన తెల్ల రేషన్ కార్డు కలిగి ఉండాలి. సంబంధిత జిల్లాలో స్థానిక నివాసి అయి ఉండాలి. వేరే పెన్షన్ పొందకూడదు. ఆదాయపు పన్ను చెల్లించేవారు, ప్రభుత్వ ఉద్యోగులు మరియు పెన్షనర్లు, కారు యజమానులు, అలాగే నిర్దేశించిన భూమి పరిమితులను మించిన భూమి యజమానులు అర్హులు కారు.
+
+Benefits: Rs 4,000 per month.
+నెలకు రూ. 4,000.
+
+Documents: Aadhaar card (for identity and age verification) and white ration card.
+ఆధార్ కార్డు (గుర్తింపు మరియు వయస్సు ధృవీకరణ కోసం), తెల్ల రేషన్ కార్డు.
+
+Where: Your village or ward secretariat office (Swarna Grama / Swarna Ward office).
+మీ గ్రామ లేదా వార్డు సచివాలయం (స్వర్ణ గ్రామ / స్వర్ణ వార్డు కార్యాలయం).
+
+Process: 1. Get the new pension form at the village/ward secretariat. 2. Submit it with documents and keep the acknowledgement. 3. Your details are checked by eKYC and staff visit your home. 4. Officers review it and the government approves. 5. You get a sanction order. Applications are taken only in announced periods: the last one found was 7 to 16 September 2026, which is over. Ask the secretariat for the next date.
+1. గ్రామ/వార్డు సచివాలయంలో కొత్త పెన్షన్ దరఖాస్తు ఫారం తీసుకోండి. 2. పత్రాలతో సమర్పించి రసీదు తీసుకోండి. 3. eKYC ద్వారా వివరాలు సరిచూస్తారు, సిబ్బంది మీ ఇంటికి వస్తారు. 4. అధికారులు పరిశీలించాక ప్రభుత్వం ఆమోదిస్తుంది. 5. మీకు మంజూరు ఉత్తర్వు ఇస్తారు. ప్రకటించిన సమయంలోనే దరఖాస్తులు తీసుకుంటారు: మాకు దొరికిన చివరి గడువు 2026 సెప్టెంబర్ 7 నుండి 16 వరకు, అది ముగిసింది. తదుపరి తేదీని సచివాలయంలో అడగండి.
