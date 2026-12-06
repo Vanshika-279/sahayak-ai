@@ -1,8 +1,9 @@
+const BASE = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 const token = () => { try { return sessionStorage.getItem("adminToken") || ""; } catch { return ""; } };
 async function call(path, options = {}) {
   const headers = { ...(options.headers || {}), "x-admin-token": token() };
   if (options.json) { headers["Content-Type"] = "application/json"; options.body = JSON.stringify(options.json); }
-  const res = await fetch("/api" + path, { ...options, headers });
+  const res = await fetch(BASE + "/api" + path, { ...options, headers });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.detail || "The server is not responding.");
   return data;
