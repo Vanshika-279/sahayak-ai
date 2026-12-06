@@ -28,3 +28,5 @@ models/
 .idea/
 .DS_Store
 Thumbs.db
+backend/runtime/
+.env
