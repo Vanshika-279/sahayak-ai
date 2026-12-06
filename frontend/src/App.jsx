@@ -151,11 +151,17 @@ export default function App() {
           {admin ? <Dashboard /> : <Page {...props} />}
         </main>
 
+        
         {/* Footer */}
         <footer className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#D5E2CC] py-6">
-          <p className="text-xs font-normal tracking-wide text-[#62695D]">
-            Sahayak AI · Government Welfare Assistance
-          </p>
+          <div>
+            <p className="text-xs font-normal tracking-wide text-[#62695D]">
+              Sahayak AI · Government Welfare Assistance
+            </p>
+            <p className="mt-1 text-xs font-normal tracking-wide text-[#62695D]">
+              Developed by Vanshika Chiratanagalla
+            </p>
+          </div>
 
           <a
             className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-[#454B40] transition-colors duration-200 hover:bg-[#F5D5C1]"
@@ -165,8 +171,7 @@ export default function App() {
             {admin ? t.ask : t.admin}
           </a>
         </footer>
-
-      </div>
+	</div>
     </div>
   );
 }
