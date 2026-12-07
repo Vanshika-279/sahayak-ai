@@ -1,10 +1,10 @@
-# Sahayak AI 
+# Sahayak AI
 
-**A voice-first AI assistant that helps elderly citizens understand government welfare schemes in Telugu and English.**
+**A voice-first, context-aware AI assistant that helps elderly citizens understand government welfare schemes in Telugu and English.**
 
-Sahayak AI makes information about pension, healthcare, food security, and other government welfare schemes easier to access through a simple, multilingual interface.
+Sahayak AI makes information about pension, healthcare, food security, education, employment, housing, and other government welfare schemes easier to access through a simple, multilingual interface.
 
-The goal is to reduce the difficulty of navigating complicated government information, especially for elderly citizens who may not be comfortable using English or searching government websites.
+The goal is to reduce the difficulty of navigating complicated government information, especially for elderly citizens and people who may not be comfortable using English or searching government websites.
 
 ---
 
@@ -12,7 +12,8 @@ The goal is to reduce the difficulty of navigating complicated government inform
 
 - **Voice-based interaction:** Ask questions using your voice.
 - **Bilingual assistance:** Supports Telugu and English.
-- **Government scheme discovery:** Explore pension, healthcare, food, housing, agriculture, and education schemes.
+- **Context-aware scheme discovery:** Identifies relevant government schemes based on a user's circumstances, needs, and situation, even when the user does not mention a scheme by name.
+- **Multi-scheme matching:** Matches contextual information against the available scheme catalogue to identify potentially relevant schemes.
 - **Eligibility guidance:** Understand scheme requirements and eligibility conditions.
 - **Evidence-based responses:** Uses a scheme catalogue and retrieved documents to ground answers.
 - **Speech recognition:** Converts spoken questions into text using Whisper.
@@ -40,6 +41,7 @@ The goal is to reduce the difficulty of navigating complicated government inform
 | Frontend | React, Vite, Tailwind CSS |
 | Backend | Python, FastAPI |
 | LLM | Google Gemini / Ollama |
+| Context Matching | Rule-based contextual keyword matching |
 | RAG | Retrieval-Augmented Generation |
 | Vector Database | ChromaDB |
 | Embeddings | Sentence Transformers |
@@ -56,26 +58,58 @@ flowchart TD
     B --> C["FastAPI Backend"]
     C --> D["Language Detection"]
     D --> E["Speech-to-Text (Whisper)"]
-    E --> F["RAG Pipeline"]
-    F --> G["Scheme Catalogue"]
-    F --> H["ChromaDB Retrieval"]
-    G --> I["Evidence-based Answer"]
-    H --> I
-    I --> J["Gemini / Ollama (Optional)"]
-    J --> K["Response Generation"]
-    K --> L["Text-to-Speech"]
-    L --> B
-    B --> M["User"]
+    E --> F["Context Extraction"]
+    F --> G["Context-Aware Scheme Matching"]
+    G --> H["Scheme Catalogue"]
+    G --> I["RAG Pipeline"]
+    I --> J["Sentence Transformer Embeddings"]
+    J --> K["ChromaDB Retrieval"]
+    H --> L["Evidence Collection"]
+    K --> L
+    L --> M["Gemini / Ollama (Optional)"]
+    M --> N["Evidence-Based Answer"]
+    N --> O["Response Validation"]
+    O --> P["Text-to-Speech"]
+    P --> B
+    B --> Q["User"]
 ```
 
-### How it works
+## How It Works
 
 1. A user asks a question through text or voice.
 2. The backend identifies the language and processes the input.
-3. Relevant scheme information is retrieved from the catalogue and knowledge base.
-4. The response is generated using available evidence.
-5. An optional LLM helps formulate a natural-language response.
-6. The answer is returned to the frontend and can be spoken aloud.
+3. The context-matching layer identifies relevant information about the user's situation, such as age, employment, education, disability, family circumstances, or housing needs.
+4. The contextual matching engine compares these clues against the available government scheme catalogue and identifies potentially relevant schemes.
+5. The RAG pipeline retrieves supporting information from ChromaDB using multilingual Sentence Transformer embeddings.
+6. The scheme catalogue and retrieved documents provide evidence for the response.
+7. Gemini or Ollama can generate a natural-language answer using the available evidence.
+8. Response validation checks generated content against the available evidence.
+9. The answer is returned to the frontend and can be spoken aloud using text-to-speech.
+
+### Context-Aware Scheme Matching
+
+Traditional scheme discovery often requires users to know the name of a government scheme before they can find information about it.
+
+Sahayak AI introduces an additional contextual matching layer that attempts to understand what the user needs before retrieving scheme information.
+
+For example:
+
+| User's Situation | Potentially Relevant Scheme |
+|---|---|
+| Elderly person without regular income | NTR Bharosa Old Age Pension |
+| Woman whose husband has passed away | NTR Bharosa Widow Pension |
+| Unemployed person seeking vocational training | PMKVY 4.0 |
+| College student from a low-income family | National Scholarship Portal |
+| Farmer seeking financial assistance | PM-KISAN |
+| Family needing subsidised food grains | NFSA |
+| Rural family without a permanent house | PMAY-Gramin |
+| Senior citizen aged 70 or above seeking health coverage | Ayushman Bharat PM-JAY |
+
+The matching layer uses contextual keywords, rules, and scheme-category information to identify candidate schemes.
+
+These matches are recommendations for further information retrieval, not final eligibility decisions. Actual eligibility must be established using the relevant scheme guidelines and official sources.
+
+**Important:** Contextual matching is currently rule/keyword-based. It works alongside the existing embedding-based retrieval system; it does not replace the Sentence Transformer model, ChromaDB, or the LLM.
 
 ## Run Locally
 
@@ -199,7 +233,7 @@ CORS_ORIGINS=http://localhost:5173
 
 Never commit your actual API keys or secrets to GitHub.
 
-### LLM options
+### LLM Options
 
 - `gemini`: Uses Google's Gemini API.
 - `ollama`: Uses a locally running Ollama model.
@@ -266,10 +300,32 @@ Run the API test with a freshly started backend server:
 python tests/test_api.py
 ```
 
+### Contextual Matching Test Scenarios
+
+The contextual matching layer should also be evaluated using questions that describe a user's situation without explicitly naming a scheme.
+
+Examples:
+
+- "I am 70 years old and have no regular income. What assistance can I receive?"
+- "My daughter is studying in college, but my family cannot afford her education."
+- "I am unemployed and want to learn job-related skills."
+- "My family needs subsidised food grains."
+- "I live in a village and do not have a permanent house."
+- "My father has a disability and cannot work regularly."
+
+Evaluate whether the assistant:
+
+1. Identifies relevant schemes from the user's circumstances.
+2. Retrieves evidence belonging to the matched schemes.
+3. Explains why those schemes may be relevant.
+4. Avoids making unsupported eligibility claims.
+5. Provides an appropriate next step.
+
 Some components have been tested independently using fallback implementations. Full end-to-end testing with every external service and real audio input is still required.
 
 ## Current Limitations
 
+- Contextual matching currently uses predefined keywords and rules; it is not a separately trained contextual classification model.
 - Scheme information must be checked against current official government sources.
 - Some scheme eligibility rules and benefit amounts require further verification.
 - Telugu translations should be reviewed by a native speaker.
@@ -293,6 +349,7 @@ Some components have been tested independently using fallback implementations. F
 - Improve Telugu speech recognition and response quality.
 - Expand the verified government scheme knowledge base.
 - Add more official government document sources.
+- Improve contextual understanding using semantic matching and more advanced classification techniques.
 - Improve response accuracy through better retrieval and evaluation.
 - Complete end-to-end testing with real voice interactions.
 - Strengthen deployment security and monitoring.
