@@ -20,8 +20,9 @@ INTENTS = {
 }
 PENSION = ["pension", "పెన్షన్", "పింఛ"]
 # Subjects we hold no verified information on: never answer these from other schemes.
-UNSUPPORTED = ["farmer", "student", "scholarship", "housing", "house", "loan", "marriage", "weaver", "fisher", "passport",
-               "రైతు", "విద్యార్థి", "ఇల్లు", "గృహ", "రుణం", "పెళ్లి", "చేనేత", "మత్స్య"]
+# (Housing, scholarships and students now have their own schemes, so they are not listed.)
+UNSUPPORTED = ["farmer", "loan", "marriage", "weaver", "fisher", "passport",
+               "రైతు", "రుణం", "పెళ్లి", "చేనేత", "మత్స్య"]
 DEADLINE = ["deadline", "last date", "చివరి తేదీ", "గడువు"]
 
 def has(text: str, words) -> bool:

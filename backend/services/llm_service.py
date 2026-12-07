@@ -1,3 +1,4 @@
+
 """LLM service: direct Ollama REST or Gemini REST."""
 
 import time
@@ -21,8 +22,8 @@ def clean(text):
 
 
 def _ollama(system, user):
-    """Generate an evidence-grounded answer through Ollama."""
     start = time.perf_counter()
+
     response = requests.post(
         config.OLLAMA_URL.rstrip("/") + "/api/chat",
         timeout=(5, 180),
@@ -42,19 +43,27 @@ def _ollama(system, user):
             },
         },
     )
+
     response.raise_for_status()
     result = response.json()
     reason = result.get("done_reason", "unknown")
-    print("OLLAMA TIME:", round(time.perf_counter() - start, 2), "seconds | FINISH:", reason)
+
+    print(
+        "OLLAMA TIME:",
+        round(time.perf_counter() - start, 2),
+        "seconds | FINISH:",
+        reason,
+    )
 
     if reason == "length":
         return None
+
     return clean(result["message"]["content"])
 
 
 def _gemini(system, user):
-    """Generate an evidence-grounded answer through Gemini."""
     start = time.perf_counter()
+
     response = requests.post(
         f"https://generativelanguage.googleapis.com/v1beta/models/{config.GEMINI_MODEL}:generateContent",
         headers={"x-goog-api-key": config.GEMINI_API_KEY},
@@ -62,38 +71,89 @@ def _gemini(system, user):
         json={
             "systemInstruction": {"parts": [{"text": system}]},
             "contents": [{"role": "user", "parts": [{"text": user}]}],
-            "generationConfig": {"temperature": 0.1, "maxOutputTokens": 2048},
+            "generationConfig": {
+                "temperature": 0.1,
+                "maxOutputTokens": 2048,
+            },
         },
     )
+
     if not response.ok:
         print("GEMINI ERROR:", response.status_code, response.text[:300])
+
     response.raise_for_status()
 
     candidate = response.json()["candidates"][0]
     reason = candidate.get("finishReason")
-    print("GEMINI TIME:", round(time.perf_counter() - start, 2), "seconds | FINISH:", reason)
+
+    print(
+        "GEMINI TIME:",
+        round(time.perf_counter() - start, 2),
+        "seconds | FINISH:",
+        reason,
+    )
 
     if reason != "STOP":
         return None
+
     parts = candidate["content"]["parts"]
-    return clean("".join(p.get("text", "") for p in parts if not p.get("thought")))
+
+    return clean(
+        "".join(
+            p.get("text", "")
+            for p in parts
+            if not p.get("thought")
+        )
+    )
 
 
 def generate(question, evidence, history, language):
-    """Return a generated answer, or None so the caller uses its fallback."""
+    """Generate an evidence-grounded scheme answer."""
     selected = provider()
+
     if selected == "none":
         return None
 
     system = prompts.SYSTEM.format(language=language)
+
     user = prompts.USER.format(
-        history=history or "-", evidence=evidence, question=question
+        history=history or "-",
+        evidence=evidence,
+        question=question,
     )
 
+    return _generate(system, user, selected)
+
+
+def generate_conversation(question, history, language):
+    """Generate a natural conversational answer without RAG evidence."""
+    selected = provider()
+
+    if selected == "none":
+        return None
+
+    system = prompts.CONVERSATION_SYSTEM.format(language=language)
+
+    user = prompts.CONVERSATION_USER.format(
+        history=history or "-",
+        question=question,
+    )
+
+    return _generate(system, user, selected)
+
+
+def _generate(system, user, selected):
+    """Shared generation function for both modes."""
     try:
         if selected == "ollama":
             return _ollama(system, user)
+
         return _gemini(system, user)
+
     except Exception as error:
-        print("LLM failed, using fallback answer:", type(error).__name__, str(error)[:200])
+        print(
+            "LLM failed, using fallback answer:",
+            type(error).__name__,
+            str(error)[:200],
+        )
         return None

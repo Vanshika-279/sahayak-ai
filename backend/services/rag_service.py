@@ -134,6 +134,57 @@ def normalize_text(value):
     return " ".join(value.split())
 
 
+# ============================================================
+# GENERAL CONVERSATION DETECTION
+# ============================================================
+
+CONVERSATION_PHRASES = [
+    # English greetings
+    "hi",
+    "hello",
+    "hey",
+    "good morning",
+    "good afternoon",
+    "good evening",
+
+    # English general conversation
+    "how are you",
+    "what is your name",
+    "who are you",
+    "what can you help me with",
+    "what can you do",
+    "how can you help me",
+    "what is your purpose",
+    "can you explain things in simple telugu",
+    "can you speak telugu",
+    "can you help an elderly person find government benefits",
+    "can you help elderly people find government benefits",
+    "thank you",
+    "thanks",
+
+    # Telugu conversation
+    "నమస్కారం",
+    "హలో",
+    "మీరు ఎలా ఉన్నారు",
+    "మీ పేరు ఏమిటి",
+    "మీరు ఎవరు",
+    "మీరు నాకు ఎలా సహాయం చేస్తారు",
+    "మీరు ఏమి చేయగలరు",
+    "తెలుగులో వివరించగలరా",
+    "ధన్యవాదాలు",
+]
+
+
+def is_conversation_message(question):
+    q = normalize_text(question)
+
+    return any(
+        keyword_matches(q, phrase)
+        for phrase in CONVERSATION_PHRASES
+    )
+
+
+
 def keyword_matches(question, keyword):
     """Match a keyword or phrase in English or Telugu."""
 
@@ -465,6 +516,10 @@ NAMED = {
 
     # 13. PMAY-Gramin
     "pmay-g": [
+        "pmay",
+        "housing",
+        "awas yojana",
+        "గృహ నిర్మాణ",
         "pmay gramin",
         "pmay-gramin",
         "pmay g",
@@ -482,6 +537,10 @@ NAMED = {
 
     # 14. PMAY-Urban 2.0
     "pmay-u-2": [
+        "pmay",
+        "housing",
+        "awas yojana",
+        "గృహ నిర్మాణ",
         "pmay urban 2.0",
         "pmay urban",
         "pmay-urban",
@@ -582,60 +641,49 @@ def find_schemes(q, focus, intents=None):
 
     normalized_question = normalize_text(q)
 
-    matches = []
+    # Longest matched phrase for each scheme.
+    found = {}
 
-    # Find every matching alias.
     for scheme_id, aliases in NAMED.items():
-
         for alias in aliases:
-
             normalized_alias = normalize_text(alias)
 
-            if not normalized_alias:
-                continue
-
-            if keyword_matches(
+            if normalized_alias and keyword_matches(
                 normalized_question,
                 normalized_alias
             ):
+                if len(normalized_alias) > len(found.get(scheme_id, "")):
+                    found[scheme_id] = normalized_alias
 
-                specificity = (
-                    len(normalized_alias.split()),
-                    len(normalized_alias)
-                )
+    # Drop a scheme only when its phrase is part of another scheme's
+    # longer phrase ("old age pension" inside "national old age pension").
+    selected = [
+        scheme_id
+        for scheme_id, alias in found.items()
+        if not any(
+            other != scheme_id and alias != other_alias and alias in other_alias
+            for other, other_alias in found.items()
+        )
+    ]
 
-                matches.append(
-                    (scheme_id, specificity)
-                )
+    # "NTR Bharosa" named alongside a national scheme means the AP pension.
+    if selected and matches_any(
+        q, ["ntr bharosa", "ఎన్టీఆర్ భరోసా", "ఎన్‌టీఆర్ భరోసా"]
+    ) and not any(s.startswith("ap-") for s in selected):
+        selected.insert(0, "ap-old-age")
 
-    # Prefer the most specific matching phrase.
-    if matches:
+    if selected:
 
-        best_specificity = max(
-            item[1] for item in matches
+        # "I have a ration card" answers a question; it is not a new topic.
+        has_card = matches_any(
+            q,
+            ["ఉంది", "లేదు", "i have", "i do not have", "i don't have"]
         )
 
-        selected = []
+        if focus and selected == ["nfsa"] and has_card:
+            return focus, "followup"
 
-        for scheme_id, specificity in matches:
-
-            if specificity == best_specificity:
-
-                if scheme_id not in selected:
-                    selected.append(scheme_id)
-
-        if selected:
-
-            # "I have a ration card" answers a question; it is not a new topic.
-            has_card = matches_any(
-                q,
-                ["ఉంది", "లేదు", "i have", "i do not have", "i don't have"]
-            )
-
-            if focus and selected == ["nfsa"] and has_card:
-                return focus, "followup"
-
-            return selected, "named"
+        return selected, "named"
 
     # Broad NTR Bharosa question.
     if matches_any(
@@ -679,6 +727,10 @@ def find_schemes(q, focus, intents=None):
     except Exception as error:
         print("TOPIC DETECTOR WARNING:", error)
         topics = []
+
+    # A health question about seniors is not a pension question.
+    if "health" in topics and not matches_any(q, ["pension", "పెన్షన్"]):
+        topics = [t for t in topics if t != "old_age"]
 
     if topics:
 
@@ -1310,6 +1362,52 @@ def answer(question, lang="te", session_id=None, state="AP"):
 
         text = PRIVATE[lang]
         status = "refused"
+
+    # --------------------------------------------------------
+    # GENERAL CONVERSATION
+    # --------------------------------------------------------
+
+    elif (
+        is_conversation_message(question)
+        and reason not in ("named", "ntr-bharosa-general", "followup")
+    ):
+
+        history = "\n".join(session["history"][-6:])
+        conversation_start = time.perf_counter()
+
+        try:
+            text = llm_service.generate_conversation(
+                question,
+                history,
+                L.LANGUAGES[lang]["name"]
+            )
+        except Exception as error:
+            print("CONVERSATION LLM ERROR:", error)
+            text = None
+
+        if not text:
+            if lang == "en":
+                text = (
+                    "Hello! I am Sahayak. "
+                    "I can help you understand government welfare schemes, "
+                    "eligibility, benefits, documents and application procedures."
+                )
+            else:
+                text = (
+                    "నమస్కారం! నేను సహాయక్. "
+                    "ప్రభుత్వ సంక్షేమ పథకాలు, అర్హతలు, ప్రయోజనాలు, "
+                    "కావలసిన పత్రాలు మరియు దరఖాస్తు విధానాల గురించి "
+                    "మీకు సహాయం చేయగలను."
+                )
+
+        status = "conversation"
+        mode = "conversation"
+
+        print(
+            "CONVERSATION TIME:",
+            round(time.perf_counter() - conversation_start, 2),
+            "seconds"
+        )
 
     # --------------------------------------------------------
     # UNSUPPORTED TOPIC
