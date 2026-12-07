@@ -1,3 +1,4 @@
+
 """Scheme-aware RAG pipeline with Telugu/English matching and evidence validation."""
 
 import re
@@ -98,17 +99,13 @@ def normalize_text(value):
     """
     Normalize English and Telugu text.
 
-    Important:
     Preserve Unicode combining marks.
     Telugu vowel signs must not be deleted.
     """
 
     value = str(value or "").lower()
-
-    # Normalize Unicode representations.
     value = unicodedata.normalize("NFKC", value)
 
-    # Remove invisible characters.
     value = value.replace("\u200c", "")
     value = value.replace("\u200d", "")
     value = value.replace("\ufeff", "")
@@ -119,7 +116,6 @@ def normalize_text(value):
 
         category = unicodedata.category(char)
 
-        # Preserve letters, numbers, combining marks and spaces.
         if (
             char.isalnum()
             or category.startswith("M")
@@ -135,55 +131,8 @@ def normalize_text(value):
 
 
 # ============================================================
-# GENERAL CONVERSATION DETECTION
+# KEYWORD MATCHING
 # ============================================================
-
-CONVERSATION_PHRASES = [
-    # English greetings
-    "hi",
-    "hello",
-    "hey",
-    "good morning",
-    "good afternoon",
-    "good evening",
-
-    # English general conversation
-    "how are you",
-    "what is your name",
-    "who are you",
-    "what can you help me with",
-    "what can you do",
-    "how can you help me",
-    "what is your purpose",
-    "can you explain things in simple telugu",
-    "can you speak telugu",
-    "can you help an elderly person find government benefits",
-    "can you help elderly people find government benefits",
-    "thank you",
-    "thanks",
-
-    # Telugu conversation
-    "నమస్కారం",
-    "హలో",
-    "మీరు ఎలా ఉన్నారు",
-    "మీ పేరు ఏమిటి",
-    "మీరు ఎవరు",
-    "మీరు నాకు ఎలా సహాయం చేస్తారు",
-    "మీరు ఏమి చేయగలరు",
-    "తెలుగులో వివరించగలరా",
-    "ధన్యవాదాలు",
-]
-
-
-def is_conversation_message(question):
-    q = normalize_text(question)
-
-    return any(
-        keyword_matches(q, phrase)
-        for phrase in CONVERSATION_PHRASES
-    )
-
-
 
 def keyword_matches(question, keyword):
     """Match a keyword or phrase in English or Telugu."""
@@ -194,7 +143,6 @@ def keyword_matches(question, keyword):
     if not q or not word:
         return False
 
-    # Short English abbreviations must match whole words.
     if word.isascii() and len(word) <= 4:
 
         return bool(
@@ -233,79 +181,96 @@ def localized(value, lang, fallback=""):
 
 
 # ============================================================
+# GENERAL CONVERSATION DETECTION
+# ============================================================
+
+CONVERSATION_PHRASES = [
+    "hi",
+    "hello",
+    "hey",
+    "good morning",
+    "good afternoon",
+    "good evening",
+
+    "how are you",
+    "what is your name",
+    "who are you",
+    "what can you help me with",
+    "what can you do",
+    "how can you help me",
+    "what is your purpose",
+    "can you explain things in simple telugu",
+    "can you speak telugu",
+    "can you help an elderly person find government benefits",
+    "can you help elderly people find government benefits",
+    "thank you",
+    "thanks",
+
+    "నమస్కారం",
+    "హలో",
+    "మీరు ఎలా ఉన్నారు",
+    "మీ పేరు ఏమిటి",
+    "మీరు ఎవరు",
+    "మీరు నాకు ఎలా సహాయం చేస్తారు",
+    "మీరు ఏమి చేయగలరు",
+    "తెలుగులో వివరించగలరా",
+    "ధన్యవాదాలు"
+]
+
+
+def is_conversation_message(question):
+    q = normalize_text(question)
+
+    return any(
+        keyword_matches(q, phrase)
+        for phrase in CONVERSATION_PHRASES
+    )
+
+
+# ============================================================
 # INTENT DETECTION
 # ============================================================
 
 INTENT_KEYWORDS = {
 
     "benefits": [
-        "benefits",
-        "benefit",
-        "advantages",
-        "uses",
-        "ప్రయోజనం",
-        "ప్రయోజనాలు",
-        "లాభాలు",
-        "ఎలాంటి ప్రయోజనాలు",
-        "ఎంత సాయం",
-        "ఎంత డబ్బు",
-        "ఎంత మొత్తం",
-        "ఏమి లభిస్తాయి",
+        "benefits", "benefit", "advantages", "uses",
+        "ప్రయోజనం", "ప్రయోజనాలు", "లాభాలు",
+        "ఎలాంటి ప్రయోజనాలు", "ఎంత సాయం",
+        "ఎంత డబ్బు", "ఎంత మొత్తం", "ఏమి లభిస్తాయి",
         "ఏమి ఉపయోగం"
     ],
 
     "eligibility": [
-        "eligibility",
-        "eligible",
-        "who can apply",
-        "who is eligible",
-        "qualification",
-        "అర్హత",
-        "అర్హులు",
-        "ఎవరు అర్హులు",
-        "ఎవరు పొందవచ్చు",
-        "ఎవరికి వస్తుంది",
-        "అర్హతలు",
-        "ఎవరికి అర్హత ఉంటుంది"
+        "eligibility", "eligible", "who can apply",
+        "who is eligible", "qualification",
+        "అర్హత", "అర్హులు", "ఎవరు అర్హులు",
+        "ఎవరు పొందవచ్చు", "ఎవరికి వస్తుంది",
+        "అర్హతలు", "ఎవరికి అర్హత ఉంటుంది"
     ],
 
     "documents": [
-        "documents",
-        "document",
-        "required papers",
-        "papers needed",
-        "పత్రాలు",
-        "కావలసిన పత్రాలు",
-        "ఏ పత్రాలు",
-        "ఏ డాక్యుమెంట్లు",
-        "డాక్యుమెంట్స్",
+        "documents", "document", "required papers",
+        "papers needed", "పత్రాలు",
+        "కావలసిన పత్రాలు", "ఏ పత్రాలు",
+        "ఏ డాక్యుమెంట్లు", "డాక్యుమెంట్స్",
         "ఏవి కావాలి"
     ],
 
     "where": [
-        "where to apply",
-        "where can i apply",
-        "application office",
-        "office address",
-        "ఎక్కడ దరఖాస్తు",
-        "ఎక్కడ అప్లై",
-        "ఎక్కడ పొందాలి",
-        "ఏ కార్యాలయం",
-        "సచివాలయం",
-        "ఎక్కడికి వెళ్లాలి"
+        "where to apply", "where can i apply",
+        "application office", "office address",
+        "ఎక్కడ దరఖాస్తు", "ఎక్కడ అప్లై",
+        "ఎక్కడ పొందాలి", "ఏ కార్యాలయం",
+        "సచివాలయం", "ఎక్కడికి వెళ్లాలి"
     ],
 
     "process": [
-        "how to apply",
-        "application process",
-        "steps to apply",
-        "how can i apply",
-        "దరఖాస్తు ఎలా",
-        "ఎలా అప్లై",
-        "ఎలా దరఖాస్తు",
-        "దరఖాస్తు విధానం",
-        "దరఖాస్తు ప్రక్రియ",
-        "ఎలా పొందాలి",
+        "how to apply", "application process",
+        "steps to apply", "how can i apply",
+        "దరఖాస్తు ఎలా", "ఎలా అప్లై",
+        "ఎలా దరఖాస్తు", "దరఖాస్తు విధానం",
+        "దరఖాస్తు ప్రక్రియ", "ఎలా పొందాలి",
         "నమోదు ఎలా"
     ]
 }
@@ -345,7 +310,6 @@ def detect_intents(question):
 
 NAMED = {
 
-    # 1. NTR Bharosa Old Age Pension
     "ap-old-age": [
         "ntr bharosa old age pension",
         "ntr bharosa old age",
@@ -359,7 +323,6 @@ NAMED = {
         "ఎన్‌టీఆర్ భరోసా వృద్ధాప్య పెన్షన్"
     ],
 
-    # 2. NTR Bharosa Widow Pension
     "ap-widow": [
         "ntr bharosa widow pension",
         "ntr bharosa widow",
@@ -371,7 +334,6 @@ NAMED = {
         "వితంతు పథకం"
     ],
 
-    # 3. NTR Bharosa Disability Pension
     "ap-disability": [
         "ntr bharosa disability pension",
         "ntr bharosa disability",
@@ -384,7 +346,6 @@ NAMED = {
         "వికలాంగ పెన్షన్"
     ],
 
-    # 4. Indira Gandhi National Old Age Pension
     "ignoaps": [
         "ignoaps",
         "indira gandhi national old age pension",
@@ -394,7 +355,6 @@ NAMED = {
         "ఇందిరా గాంధీ వృద్ధాప్య పెన్షన్"
     ],
 
-    # 5. Indira Gandhi National Widow Pension
     "ignwps": [
         "ignwps",
         "indira gandhi national widow pension",
@@ -404,7 +364,6 @@ NAMED = {
         "ఇందిరా గాంధీ వితంతు పెన్షన్"
     ],
 
-    # 6. Indira Gandhi National Disability Pension
     "igndps": [
         "igndps",
         "indira gandhi national disability pension",
@@ -414,7 +373,6 @@ NAMED = {
         "ఇందిరా గాంధీ దివ్యాంగుల పెన్షన్"
     ],
 
-    # 7. Annapurna Scheme
     "annapurna": [
         "annapurna scheme",
         "annapurna yojana",
@@ -424,13 +382,12 @@ NAMED = {
         "అన్నపూర్ణ"
     ],
 
-    # 8. Ayushman Bharat PM-JAY
     "pmjay-70": [
         "ayushman bharat pm jay",
         "ayushman bharat pmjay",
         "ayushman bharat",
         "pm jay",
-        "pm-jay",
+        "pm jay",
         "pmjay",
         "ayushman",
         "senior citizen health scheme",
@@ -441,7 +398,6 @@ NAMED = {
         "70 plus health scheme"
     ],
 
-    # 9. Dr. NTR Vaidya Seva
     "ntr-vaidya": [
         "dr ntr vaidya seva",
         "ntr vaidya seva",
@@ -455,7 +411,6 @@ NAMED = {
         "వైద్య సేవ పథకం"
     ],
 
-    # 10. National Food Security Act
     "nfsa": [
         "national food security act",
         "national food security",
@@ -471,10 +426,8 @@ NAMED = {
         "ఉచిత రేషన్"
     ],
 
-    # 11. PM-KISAN
     "pm-kisan": [
         "pm kisan",
-        "pm-kisan",
         "pmkisan",
         "pm kisaan",
         "pradhan mantri kisan samman nidhi",
@@ -496,7 +449,6 @@ NAMED = {
         "రైతులకు ఆర్థిక సహాయం"
     ],
 
-    # 12. PMKVY 4.0
     "pmkvy-4": [
         "pmkvy 4.0",
         "pmkvy 4",
@@ -514,12 +466,7 @@ NAMED = {
         "యువతకు నైపుణ్య శిక్షణ"
     ],
 
-    # 13. PMAY-Gramin
     "pmay-g": [
-        "pmay",
-        "housing",
-        "awas yojana",
-        "గృహ నిర్మాణ",
         "pmay gramin",
         "pmay-gramin",
         "pmay g",
@@ -528,19 +475,13 @@ NAMED = {
         "pradhan mantri awas yojana gramin",
         "pradhan mantri awas yojana rural",
         "rural housing scheme",
-        "ప్రధాన మంత్రి ఆవాస్ యోజన గ్రామీణ",
         "గ్రామీణ ప్రధాన మంత్రి ఆవాస్ యోజన",
         "పీఎంఏవై గ్రామీణ",
         "గ్రామీణ గృహ నిర్మాణ పథకం",
         "గ్రామాల్లో ఇళ్ల పథకం"
     ],
 
-    # 14. PMAY-Urban 2.0
     "pmay-u-2": [
-        "pmay",
-        "housing",
-        "awas yojana",
-        "గృహ నిర్మాణ",
         "pmay urban 2.0",
         "pmay urban",
         "pmay-urban",
@@ -556,7 +497,6 @@ NAMED = {
         "పట్టణాల్లో ఇళ్ల పథకం"
     ],
 
-    # 15. PM Matru Vandana Yojana
     "pmmvy": [
         "pmmvy",
         "pm matru vandana",
@@ -573,7 +513,6 @@ NAMED = {
         "తల్లుల పథకం"
     ],
 
-    # 16. Sukanya Samriddhi Yojana
     "sukanya": [
         "sukanya samriddhi yojana",
         "sukanya samriddhi",
@@ -589,7 +528,6 @@ NAMED = {
         "ఆడపిల్లల కోసం పొదుపు"
     ],
 
-    # 17. National Scholarship Portal
     "nsp": [
         "national scholarship portal",
         "national scholarship",
@@ -618,66 +556,551 @@ NAMED = {
 
 
 # ============================================================
+# GENERAL CONTEXTUAL SCHEME MATCHING
+# ============================================================
+
+# These are user situations, not scheme names.
+# They are matched against scheme categories in schemes.json.
+
+CONTEXT_CUES = {
+
+    "old_age": [
+        "elderly",
+        "senior citizen",
+        "senior citizens",
+        "old person",
+        "old people",
+        "aged person",
+        "retired elderly",
+        "70 year old",
+        "70 years old",
+        "60 year old",
+        "60 years old",
+        "80 year old",
+        "80 years old",
+        "వృద్ధులు",
+        "వృద్ధుల",
+        "వృద్ధాప్యం",
+        "ముసలివారు",
+        "ముసలి వారు",
+        "వయసు పైబడిన",
+        "వయస్సు పైబడిన",
+        "పెద్ద వయసు"
+    ],
+
+    "widow": [
+        "widow",
+        "widowed",
+        "husband passed away",
+        "husband died",
+        "husband is no more",
+        "lost her husband",
+        "after my husband death",
+        "after her husband's death",
+        "భర్త చనిపోయాడు",
+        "భర్త మరణించాడు",
+        "భర్త చనిపోయిన",
+        "భర్త మరణించిన",
+        "వితంతువు",
+        "వితంతువులు",
+        "విధవ"
+    ],
+
+    "disability": [
+        "disability",
+        "disabled person",
+        "person with disability",
+        "differently abled",
+        "physical disability",
+        "unable to walk",
+        "దివ్యాంగుడు",
+        "దివ్యాంగురాలు",
+        "దివ్యాంగులు",
+        "వికలాంగుడు",
+        "వికలాంగురాలు",
+        "వికలాంగులు",
+        "శారీరక వైకల్యం"
+    ],
+
+    "food": [
+        "food assistance",
+        "food support",
+        "cannot afford food",
+        "not enough food",
+        "need free food",
+        "need ration",
+        "poor household needs food",
+        "food grains",
+        "రేషన్ అవసరం",
+        "ఆహార సహాయం",
+        "ఆహార భద్రత",
+        "తినడానికి ఆహారం లేదు",
+        "బియ్యం కావాలి",
+        "రేషన్ బియ్యం"
+    ],
+
+    "health": [
+        "health assistance",
+        "medical assistance",
+        "medical treatment",
+        "hospital expenses",
+        "cannot afford treatment",
+        "health insurance",
+        "hospital coverage",
+        "medical coverage",
+        "ఆరోగ్య సహాయం",
+        "వైద్య సహాయం",
+        "వైద్య చికిత్స",
+        "ఆసుపత్రి ఖర్చులు",
+        "చికిత్స ఖర్చులు",
+        "ఆరోగ్య బీమా",
+        "వైద్య ఖర్చులు"
+    ],
+
+    "agriculture": [
+        "farmer",
+        "farmers",
+        "small farmer",
+        "marginal farmer",
+        "cultivating land",
+        "agricultural land",
+        "own farmland",
+        "farming family",
+        "రైతు",
+        "రైతులు",
+        "వ్యవసాయం",
+        "వ్యవసాయ భూమి",
+        "సాగు భూమి",
+        "పంట సాగు"
+    ],
+
+    "employment": [
+        "unemployed",
+        "looking for a job",
+        "looking for work",
+        "job training",
+        "skill training",
+        "learn job skills",
+        "learn new skills",
+        "vocational training",
+        "employment training",
+        "job related skills",
+        "out of work",
+        "నిరుద్యోగి",
+        "నిరుద్యోగులు",
+        "ఉద్యోగం కోసం",
+        "ఉపాధి కోసం",
+        "ఉద్యోగ నైపుణ్యాలు",
+        "నైపుణ్య శిక్షణ",
+        "వృత్తి శిక్షణ"
+    ],
+
+    "education": [
+        "college student",
+        "university student",
+        "school student",
+        "studying in college",
+        "studying at college",
+        "higher education",
+        "continue my studies",
+        "continue her studies",
+        "education assistance",
+        "financial assistance for studies",
+        "cannot afford education",
+        "cannot afford college",
+        "tuition fees",
+        "school fees",
+        "student scholarship",
+        "my daughter is studying",
+        "my son is studying",
+        "విద్యార్థి",
+        "విద్యార్థులు",
+        "కళాశాల",
+        "కాలేజీ",
+        "చదువుకుంటున్న",
+        "చదువు కొనసాగించడానికి",
+        "విద్యా సహాయం",
+        "చదువుకు ఆర్థిక సహాయం",
+        "ఫీజులు చెల్లించలేను",
+        "విద్యా ఖర్చులు"
+    ],
+
+    "housing": [
+        "need a house",
+        "need housing",
+        "homeless",
+        "no house",
+        "no proper house",
+        "house construction",
+        "build a house",
+        "housing assistance",
+        "housing support",
+        "పక్కా ఇల్లు లేదు",
+        "ఇల్లు లేదు",
+        "ఇల్లు నిర్మించుకోవాలి",
+        "ఇంటి సహాయం",
+        "గృహ నిర్మాణం",
+        "ఇల్లు కావాలి"
+    ],
+
+    "women_child": [
+        "pregnant",
+        "pregnancy",
+        "expecting a baby",
+        "maternity assistance",
+        "maternity benefit",
+        "new mother",
+        "mother and child",
+        "pregnant woman",
+        "గర్భిణీ",
+        "గర్భవతి",
+        "గర్భధారణ",
+        "ప్రసవం",
+        "బిడ్డ పుట్టిన",
+        "తల్లి మరియు బిడ్డ"
+    ],
+
+    "savings": [
+        "girl child savings",
+        "save money for my daughter",
+        "savings account for daughter",
+        "future savings for girl",
+        "daughter's future",
+        "ఆడపిల్ల పొదుపు",
+        "బాలికల పొదుపు",
+        "కూతురి భవిష్యత్తు కోసం పొదుపు",
+        "కూతురి కోసం పొదుపు"
+    ]
+}
+
+
+def detect_context_categories(question):
+    """
+    Detect broad life situations from a user's question.
+
+    This does not decide eligibility.
+    It only identifies scheme categories worth checking.
+    """
+
+    q = normalize_text(question)
+    categories = []
+
+    for category, cues in CONTEXT_CUES.items():
+
+        if matches_any(q, cues):
+            categories.append(category)
+
+    # Age-based matching.
+    # Supports phrases such as:
+    # 70-year-old, 70 years old, 70 ఏళ్లు.
+
+    age_match = re.search(
+        r"\b(\d{2,3})\s*(?:years old|year old|yrs old|yrs|years|year)\b",
+        q
+    )
+
+    if not age_match:
+        age_match = re.search(
+            r"\b(\d{2,3})\s*(?:ఏళ్లు|సంవత్సరాలు|ఏళ్ల)\b",
+            q
+        )
+
+    if age_match:
+
+        age = int(age_match.group(1))
+
+        if age >= 60 and "old_age" not in categories:
+            categories.append("old_age")
+
+        if age >= 70 and "health" not in categories:
+            if matches_any(
+                q,
+                ["health", "medical", "ఆరోగ్యం", "వైద్యం"]
+            ):
+                categories.append("health")
+
+    # Housing subcategory clues.
+    housing_type = None
+
+    if "housing" in categories:
+
+        if matches_any(
+            q,
+            [
+                "village",
+                "rural",
+                "gramin",
+                "గ్రామం",
+                "గ్రామీణ",
+                "పల్లె"
+            ]
+        ):
+            housing_type = "rural"
+
+        elif matches_any(
+            q,
+            [
+                "city",
+                "urban",
+                "town",
+                "municipality",
+                "పట్టణం",
+                "నగరం",
+                "మున్సిపాలిటీ"
+            ]
+        ):
+            housing_type = "urban"
+
+    return categories, housing_type
+
+
+def scheme_searchable_text(scheme):
+    """Build searchable text from a scheme's catalogue fields."""
+
+    parts = []
+
+    def add_value(value):
+
+        if isinstance(value, dict):
+
+            for item in value.values():
+                add_value(item)
+
+        elif isinstance(value, list):
+
+            for item in value:
+                add_value(item)
+
+        elif isinstance(value, str):
+
+            parts.append(value)
+
+    for key in (
+        "id",
+        "name",
+        "category",
+        "description",
+        "benefits",
+        "eligibility",
+        "documents",
+        "where",
+        "process",
+        "note",
+        "department"
+    ):
+        add_value(scheme.get(key))
+
+    return normalize_text(" ".join(parts))
+
+
+def contextual_scheme_matches(question, state="AP"):
+    """
+    Match user situations against all schemes in schemes.json.
+
+    Scheme categories are taken from the catalogue.
+    This means the matcher can work across the full scheme list
+    instead of relying on one special-case pension rule.
+
+    The returned schemes are candidates only.
+    The RAG pipeline still checks evidence and eligibility.
+    """
+
+    categories, housing_type = detect_context_categories(question)
+
+    if not categories:
+        return []
+
+    state = str(state or "").strip().upper()
+
+    scored = []
+
+    for scheme in models.SCHEMES:
+
+        scheme_id = scheme.get("id")
+        scheme_category = scheme.get("category")
+
+        if not scheme_id or scheme_id not in models.BY_ID:
+            continue
+
+        score = 0
+        matched_categories = []
+
+        # Strong match when catalogue category matches
+        # one of the detected user situations.
+        for category in categories:
+
+            if scheme_category == category:
+
+                score += 6
+                matched_categories.append(category)
+
+        if not matched_categories:
+            continue
+
+        searchable = scheme_searchable_text(scheme)
+
+        # Prefer Andhra Pradesh-specific records when AP
+        # is the selected state.
+        if state == "AP":
+
+            if scheme_id.startswith("ap-"):
+                score += 4
+
+            elif scheme_id.startswith("ntr-"):
+                score += 2
+
+        # Distinguish rural and urban housing schemes.
+        if housing_type and scheme_category == "housing":
+
+            if housing_type == "rural":
+
+                if (
+                    "gramin" in searchable
+                    or "rural" in searchable
+                    or "గ్రామీణ" in searchable
+                ):
+                    score += 8
+                else:
+                    score -= 5
+
+            elif housing_type == "urban":
+
+                if (
+                    "urban" in searchable
+                    or "పట్టణ" in searchable
+                ):
+                    score += 8
+                else:
+                    score -= 5
+
+        # Small relevance bonus for catalogue text
+        # matching the user's actual situation.
+        for category in matched_categories:
+
+            cue_matches = sum(
+                1
+                for cue in CONTEXT_CUES.get(category, [])
+                if keyword_matches(question, cue)
+            )
+
+            score += min(cue_matches, 3)
+
+        scored.append({
+            "id": scheme_id,
+            "score": score,
+            "categories": matched_categories
+        })
+
+    # Highest-scoring candidates first.
+    scored.sort(
+        key=lambda item: item["score"],
+        reverse=True
+    )
+
+    # Keep only useful matches.
+    # The catalogue category is the main matching signal.
+    return [
+        item["id"]
+        for item in scored[:3]
+        if item["score"] > 0
+    ]
+
+
+# ============================================================
 # FOLLOW-UP DETECTION
 # ============================================================
 
 def is_followup(question):
     """True when a message likely continues the previous topic."""
+
     cues = [
-        "yes", "no", "i am", "i have", "what about", "that", "this", "it",
-        "how much", "when", "age",
-        "అవును", "లేదు", "కాదు", "ఉంది", "నాకు", "నేను", "మరి", "దీని",
-        "దానికి", "అది", "ఎప్పుడు", "ఎంత", "ఏళ్", "సంవత్సర", "వయస్సు", "వయసు"
+        "yes", "no", "i am", "i have", "what about",
+        "that", "this", "it", "how much", "when", "age",
+        "అవును", "లేదు", "కాదు", "ఉంది", "నాకు",
+        "నేను", "మరి", "దీని", "దానికి", "అది",
+        "ఎప్పుడు", "ఎంత", "ఏళ్", "సంవత్సర",
+        "వయస్సు", "వయసు"
     ]
-    return bool(re.search(r"\d", question)) or matches_any(question, cues)
+
+    return (
+        bool(re.search(r"\d", question))
+        or matches_any(question, cues)
+    )
 
 
 # ============================================================
 # SCHEME IDENTIFICATION
 # ============================================================
 
-def find_schemes(q, focus, intents=None):
-    """Identify the most relevant scheme."""
+def find_schemes(q, focus, intents=None, state="AP"):
+    """
+    Identify schemes using this order:
+
+    1. Explicit scheme names.
+    2. Broad NTR Bharosa requests.
+    3. Follow-up references.
+    4. General contextual matching.
+    5. Existing topic detection.
+    6. Generic pension clarification.
+    """
 
     normalized_question = normalize_text(q)
 
-    # Longest matched phrase for each scheme.
+    # --------------------------------------------------------
+    # EXPLICIT SCHEME NAME MATCHING
+    # --------------------------------------------------------
+
     found = {}
 
     for scheme_id, aliases in NAMED.items():
+
         for alias in aliases:
+
             normalized_alias = normalize_text(alias)
 
             if normalized_alias and keyword_matches(
                 normalized_question,
                 normalized_alias
             ):
-                if len(normalized_alias) > len(found.get(scheme_id, "")):
+
+                if len(normalized_alias) > len(
+                    found.get(scheme_id, "")
+                ):
                     found[scheme_id] = normalized_alias
 
-    # Drop a scheme only when its phrase is part of another scheme's
-    # longer phrase ("old age pension" inside "national old age pension").
+    # Remove nested aliases.
     selected = [
         scheme_id
         for scheme_id, alias in found.items()
         if not any(
-            other != scheme_id and alias != other_alias and alias in other_alias
+            other != scheme_id
+            and alias != other_alias
+            and alias in other_alias
             for other, other_alias in found.items()
         )
     ]
 
-    # "NTR Bharosa" named alongside a national scheme means the AP pension.
+    # NTR Bharosa explicitly means an AP pension scheme.
     if selected and matches_any(
-        q, ["ntr bharosa", "ఎన్టీఆర్ భరోసా", "ఎన్‌టీఆర్ భరోసా"]
-    ) and not any(s.startswith("ap-") for s in selected):
+        q,
+        ["ntr bharosa", "ఎన్టీఆర్ భరోసా", "ఎన్‌టీఆర్ భరోసా"]
+    ) and not any(
+        scheme_id.startswith("ap-")
+        for scheme_id in selected
+    ):
         selected.insert(0, "ap-old-age")
 
     if selected:
 
-        # "I have a ration card" answers a question; it is not a new topic.
         has_card = matches_any(
             q,
-            ["ఉంది", "లేదు", "i have", "i do not have", "i don't have"]
+            [
+                "ఉంది",
+                "లేదు",
+                "i have",
+                "i do not have",
+                "i don't have"
+            ]
         )
 
         if focus and selected == ["nfsa"] and has_card:
@@ -685,7 +1108,10 @@ def find_schemes(q, focus, intents=None):
 
         return selected, "named"
 
-    # Broad NTR Bharosa question.
+    # --------------------------------------------------------
+    # BROAD NTR BHAROSA QUESTION
+    # --------------------------------------------------------
+
     if matches_any(
         q,
         [
@@ -701,11 +1127,10 @@ def find_schemes(q, focus, intents=None):
             "ap-disability"
         ], "ntr-bharosa-general"
 
-    # Unsupported topic.
-    if L.has(q, L.UNSUPPORTED):
-        return [], "unsupported"
+    # --------------------------------------------------------
+    # FOLLOW-UP ORDINAL REFERENCES
+    # --------------------------------------------------------
 
-    # Follow-up ordinal references.
     ordinal_words = [
         ["first", "మొదటి"],
         ["second", "రెండవ", "రెండో"],
@@ -721,16 +1146,47 @@ def find_schemes(q, focus, intents=None):
     if ordinal and ordinal[0] < len(focus):
         return [focus[ordinal[0]]], "followup"
 
-    # Existing topic detector.
+    # --------------------------------------------------------
+    # GENERAL CONTEXTUAL MATCHING
+    # --------------------------------------------------------
+
+    context_ids = contextual_scheme_matches(
+        q,
+        state
+    )
+
+    if context_ids:
+        return context_ids, "context"
+
+    # --------------------------------------------------------
+    # UNSUPPORTED TOPIC
+    # --------------------------------------------------------
+
+    if L.has(q, L.UNSUPPORTED):
+        return [], "unsupported"
+
+    # --------------------------------------------------------
+    # EXISTING TOPIC DETECTOR
+    # --------------------------------------------------------
+
     try:
         topics = L.detect_topics(q)
+
     except Exception as error:
         print("TOPIC DETECTOR WARNING:", error)
         topics = []
 
-    # A health question about seniors is not a pension question.
-    if "health" in topics and not matches_any(q, ["pension", "పెన్షన్"]):
-        topics = [t for t in topics if t != "old_age"]
+    # A health question about seniors is not automatically
+    # an old-age pension question.
+    if "health" in topics and not matches_any(
+        q,
+        ["pension", "పెన్షన్"]
+    ):
+        topics = [
+            topic
+            for topic in topics
+            if topic != "old_age"
+        ]
 
     if topics:
 
@@ -744,13 +1200,19 @@ def find_schemes(q, focus, intents=None):
 
                     scheme_id = scheme.get("id")
 
-                    if scheme_id and scheme_id not in selected:
+                    if (
+                        scheme_id
+                        and scheme_id not in selected
+                    ):
                         selected.append(scheme_id)
 
         if selected:
-            return selected, "topic"
+            return selected[:3], "topic"
 
-    # Generic pension question.
+    # --------------------------------------------------------
+    # GENERIC PENSION QUESTION
+    # --------------------------------------------------------
+
     if L.has(q, L.PENSION) or matches_any(
         q,
         ["పెన్షన్", "pension"]
@@ -761,7 +1223,10 @@ def find_schemes(q, focus, intents=None):
 
         return [], "ambiguous"
 
-    # Contextual follow-up.
+    # --------------------------------------------------------
+    # CONTEXTUAL FOLLOW-UP
+    # --------------------------------------------------------
+
     if focus and (intents or is_followup(q)):
         return focus, "followup"
 
@@ -792,7 +1257,6 @@ def compose(ids, intents, lang, question):
             "eligibility"
         ]
 
-        # General question: show a useful overview.
         if len(shown) == 1 and not intents:
 
             fields = [
@@ -829,7 +1293,6 @@ def compose(ids, intents, lang, question):
             )
 
             if value:
-
                 block.append(
                     f"{lab[field]}: {value}"
                 )
@@ -855,13 +1318,11 @@ def compose(ids, intents, lang, question):
             )
 
             if website:
-
                 block.append(
                     f"{lab['site']}: {website}"
                 )
 
             if department:
-
                 block.append(
                     f"{lab['dept']}: {department}"
                 )
@@ -978,7 +1439,6 @@ def is_personal_question(question):
 def catalogue_can_answer(ids, intents, question=""):
     """
     Avoid unnecessary LLM calls for general catalogue questions.
-
     Personal questions still use the LLM evidence path.
     """
 
@@ -1001,8 +1461,6 @@ def catalogue_can_answer(ids, intents, question=""):
         "process"
     }
 
-    # General question with no specific intent:
-    # compose() will return a scheme overview.
     if not intents:
 
         return any(
@@ -1031,7 +1489,6 @@ def catalogue_can_answer(ids, intents, question=""):
 def retrieve_evidence(question, ids, intents):
     """Retrieve only documents belonging to identified schemes."""
 
-    # Never search all documents when scheme identification failed.
     if not ids:
         return []
 
@@ -1079,7 +1536,6 @@ def retrieve_evidence(question, ids, intents):
         if hit.get("score", 0) >= embedder.threshold
     ]
 
-    # Enforce scheme ID filtering.
     good = [
         hit
         for hit in good
@@ -1097,7 +1553,6 @@ def retrieve_evidence(question, ids, intents):
         )
 
         if key not in seen:
-
             seen.add(key)
             unique.append(hit)
 
@@ -1161,7 +1616,6 @@ def collect_sources(ids, hits):
     sources = []
     seen = set()
 
-    # Sources directly listed in the scheme catalogue.
     for scheme_id in ids[:3]:
 
         scheme = models.BY_ID.get(scheme_id)
@@ -1184,12 +1638,10 @@ def collect_sources(ids, hits):
                     )
                 })
 
-    # Sources from matching retrieved documents.
     for hit in hits:
 
         meta = hit.get("meta", {})
 
-        # Never show another scheme's source.
         if meta.get("scheme_id") not in ids:
             continue
 
@@ -1309,7 +1761,8 @@ def answer(question, lang="te", session_id=None, state="AP"):
     ids, reason = find_schemes(
         question,
         session["focus"],
-        intents
+        intents,
+        state
     )
 
     private = is_private_status_question(question)
@@ -1327,6 +1780,13 @@ def answer(question, lang="te", session_id=None, state="AP"):
     print("DETECTED IDS:", ids)
     print("DETECTION REASON:", reason)
     print("PRIVATE QUESTION:", private)
+
+    if reason == "context":
+
+        print(
+            "CONTEXT CATEGORIES:",
+            detect_context_categories(question)
+        )
 
     for scheme_id in ids:
 
@@ -1369,30 +1829,45 @@ def answer(question, lang="te", session_id=None, state="AP"):
 
     elif (
         is_conversation_message(question)
-        and reason not in ("named", "ntr-bharosa-general", "followup")
+        and reason not in (
+            "named",
+            "ntr-bharosa-general",
+            "followup",
+            "context"
+        )
     ):
 
-        history = "\n".join(session["history"][-6:])
+        history = "\n".join(
+            session["history"][-6:]
+        )
+
         conversation_start = time.perf_counter()
 
         try:
+
             text = llm_service.generate_conversation(
                 question,
                 history,
                 L.LANGUAGES[lang]["name"]
             )
+
         except Exception as error:
+
             print("CONVERSATION LLM ERROR:", error)
             text = None
 
         if not text:
+
             if lang == "en":
+
                 text = (
                     "Hello! I am Sahayak. "
                     "I can help you understand government welfare schemes, "
                     "eligibility, benefits, documents and application procedures."
                 )
+
             else:
+
                 text = (
                     "నమస్కారం! నేను సహాయక్. "
                     "ప్రభుత్వ సంక్షేమ పథకాలు, అర్హతలు, ప్రయోజనాలు, "
@@ -1435,8 +1910,6 @@ def answer(question, lang="te", session_id=None, state="AP"):
 
         text = UNVERIFIED[lang]
         status = "unverified"
-
-        # Do not search globally.
         hits = []
 
     # --------------------------------------------------------
@@ -1478,7 +1951,9 @@ def answer(question, lang="te", session_id=None, state="AP"):
         # DIRECT CATALOGUE ANSWER
         # ----------------------------------------------------
 
-        if (intents or reason != "followup") and catalogue_can_answer(
+        if (
+            intents or reason != "followup"
+        ) and catalogue_can_answer(
             ids,
             intents,
             question
@@ -1508,7 +1983,7 @@ def answer(question, lang="te", session_id=None, state="AP"):
         else:
 
             # ------------------------------------------------
-            # BUILD EVIDENCE FOR PERSONAL/COMPLEX QUESTIONS
+            # BUILD EVIDENCE
             # ------------------------------------------------
 
             evidence_start = time.perf_counter()
@@ -1527,17 +2002,17 @@ def answer(question, lang="te", session_id=None, state="AP"):
                 f"EVIDENCE BUILD TIME: {evidence_time:.2f} seconds"
             )
 
-            # -----------------------------------------------
+            # ------------------------------------------------
             # CONVERSATION HISTORY
-            # -----------------------------------------------
+            # ------------------------------------------------
 
             history = "\n".join(
                 session["history"][-6:]
             )
 
-            # -----------------------------------------------
-            # CALL LLM ONLY WHEN NEEDED
-            # -----------------------------------------------
+            # ------------------------------------------------
+            # CALL LLM
+            # ------------------------------------------------
 
             llm_text = None
 
@@ -1574,14 +2049,16 @@ def answer(question, lang="te", session_id=None, state="AP"):
                     "(provider is none)"
                 )
 
-            # -----------------------------------------------
+            # ------------------------------------------------
             # VALIDATE GENERATED NUMBERS
-            # -----------------------------------------------
+            # ------------------------------------------------
 
             if llm_text and not numbers_supported(
                 llm_text,
                 evidence + " " + question + " " + " ".join(
-                    h for h in session["history"] if h.startswith("User:")
+                    h
+                    for h in session["history"]
+                    if h.startswith("User:")
                 )
             ):
 
@@ -1591,9 +2068,9 @@ def answer(question, lang="te", session_id=None, state="AP"):
 
                 llm_text = None
 
-            # -----------------------------------------------
+            # ------------------------------------------------
             # USE LLM OR VERIFIED CATALOGUE FALLBACK
-            # -----------------------------------------------
+            # ------------------------------------------------
 
             if llm_text and llm_text.strip():
 
